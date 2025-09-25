@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="sid-38422fae-e03e-43a3-bef4-bd33b32041b2" targetNamespace="http://bpmn.io/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.6.1">
+  <process id="Process_1" isExecutable="false">
+    <startEvent id="StartEvent_1y45yut" name="Начало регистрации">
+      <outgoing>Flow_1gmtfx1</outgoing>
+    </startEvent>
+    <userTask id="Activity_1hqa2b1" name="Ввести данные  (имя, email, пароль)">
+      <incoming>Flow_1gmtfx1</incoming>
+      <outgoing>Flow_0rzskb3</outgoing>
+    </userTask>
+    <sequenceFlow id="Flow_1gmtfx1" sourceRef="StartEvent_1y45yut" targetRef="Activity_1hqa2b1" />
+    <serviceTask id="Activity_1p0ubqr" name="Проверить корректность данных">
+      <incoming>Flow_0rzskb3</incoming>
+      <outgoing>Flow_1ji9tpa</outgoing>
+    </serviceTask>
+    <sequenceFlow id="Flow_0rzskb3" sourceRef="Activity_1hqa2b1" targetRef="Activity_1p0ubqr" />
+    <exclusiveGateway id="Gateway_1svztum" name="Данные корректны?">
+      <incoming>Flow_1ji9tpa</incoming>
+      <outgoing>Flow_1ckxeyq</outgoing>
+      <outgoing>Flow_02larwt</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="Flow_1ji9tpa" sourceRef="Activity_1p0ubqr" targetRef="Gateway_1svztum" />
+    <endEvent id="Event_1o90qsj" name="Ошибка корректности данных">
+      <incoming>Flow_1ckxeyq</incoming>
+      <errorEventDefinition id="ErrorEventDefinition_1mw8y2w" />
+    </endEvent>
+    <sequenceFlow id="Flow_1ckxeyq" name="Нет" sourceRef="Gateway_1svztum" targetRef="Event_1o90qsj" />
+    <intermediateThrowEvent id="Event_1dgkioy" name="Письмо для подтверждения">
+      <incoming>Flow_02larwt</incoming>
+      <outgoing>Flow_1k9j9bm</outgoing>
+      <messageEventDefinition id="MessageEventDefinition_0w8lajk" />
+    </intermediateThrowEvent>
+    <sequenceFlow id="Flow_02larwt" sourceRef="Gateway_1svztum" targetRef="Event_1dgkioy" />
+    <userTask id="Activity_18mxnhq" name="Подтвердить регистрацию">
+      <incoming>Flow_1k9j9bm</incoming>
+      <outgoing>Flow_0lvzt96</outgoing>
+    </userTask>
+    <sequenceFlow id="Flow_1k9j9bm" sourceRef="Event_1dgkioy" targetRef="Activity_18mxnhq" />
+    <endEvent id="Event_02e6l3q" name="Успешное завершение регистрации">
+      <incoming>Flow_0lvzt96</incoming>
+    </endEvent>
+    <sequenceFlow id="Flow_0lvzt96" sourceRef="Activity_18mxnhq" targetRef="Event_02e6l3q" />
+  </process>
+  <bpmndi:BPMNDiagram id="BpmnDiagram_1">
+    <bpmndi:BPMNPlane id="BpmnPlane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="StartEvent_1y45yut_di" bpmnElement="StartEvent_1y45yut">
+        <omgdc:Bounds x="152" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="139" y="145" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1hqa2b1_di" bpmnElement="Activity_1hqa2b1">
+        <omgdc:Bounds x="240" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1p0ubqr_di" bpmnElement="Activity_1p0ubqr">
+        <omgdc:Bounds x="400" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1svztum_di" bpmnElement="Gateway_1svztum" isMarkerVisible="true">
+        <omgdc:Bounds x="565" y="95" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="560" y="65" width="60" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1o90qsj_di" bpmnElement="Event_1o90qsj">
+        <omgdc:Bounds x="682" y="212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="666" y="255" width="69" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1dgkioy_di" bpmnElement="Event_1dgkioy">
+        <omgdc:Bounds x="682" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="660" y="145" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_18mxnhq_di" bpmnElement="Activity_18mxnhq">
+        <omgdc:Bounds x="790" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_02e6l3q_di" bpmnElement="Event_02e6l3q">
+        <omgdc:Bounds x="962" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="948" y="145" width="65" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1gmtfx1_di" bpmnElement="Flow_1gmtfx1">
+        <omgdi:waypoint x="188" y="120" />
+        <omgdi:waypoint x="240" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0rzskb3_di" bpmnElement="Flow_0rzskb3">
+        <omgdi:waypoint x="340" y="120" />
+        <omgdi:waypoint x="400" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ji9tpa_di" bpmnElement="Flow_1ji9tpa">
+        <omgdi:waypoint x="500" y="120" />
+        <omgdi:waypoint x="565" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ckxeyq_di" bpmnElement="Flow_1ckxeyq">
+        <omgdi:waypoint x="590" y="145" />
+        <omgdi:waypoint x="590" y="230" />
+        <omgdi:waypoint x="682" y="230" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="595" y="185" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_02larwt_di" bpmnElement="Flow_02larwt">
+        <omgdi:waypoint x="615" y="120" />
+        <omgdi:waypoint x="682" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1k9j9bm_di" bpmnElement="Flow_1k9j9bm">
+        <omgdi:waypoint x="718" y="120" />
+        <omgdi:waypoint x="790" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0lvzt96_di" bpmnElement="Flow_0lvzt96">
+        <omgdi:waypoint x="890" y="120" />
+        <omgdi:waypoint x="962" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
